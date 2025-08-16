@@ -1,0 +1,150 @@
+/* ---------- Base ---------- */
+:root{
+  --bg:#070a12;
+  --text:#e6f0ff;
+  --muted:#9bb0d0;
+  --accent:#00e6ff;
+  --accent2:#a855f7;
+  --card:#0c1220cc;
+  --glass:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.12);
+  --shadow:0 10px 30px rgba(0,0,0,.5), 0 0 40px rgba(0,230,255,.1);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  overflow-x:hidden;
+}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0 0 .6rem 0;line-height:1.1}
+p{margin:.4rem 0 1rem 0;color:var(--muted)}
+a{color:var(--text);text-decoration:none}
+.section{padding:clamp(3rem,6vw,6rem)  clamp(1rem,4vw,3rem); position:relative; z-index:1}
+.section-head{max-width:900px;margin:0 auto 2rem auto;text-align:center}
+.accent{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.glow{ text-shadow:0 0 12px #0ff8;}
+
+/* ---------- Background & Grid ---------- */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.radial{position:absolute;filter:blur(80px);opacity:.35}
+.r1{width:50vw;height:50vw;background:#00e6ff;top:-10vw;left:-10vw;border-radius:50%}
+.r2{width:45vw;height:45vw;background:#a855f7;bottom:-10vw;right:-10vw;border-radius:50%}
+.grid::before{
+  content:"";
+  position:absolute;inset:-200vh -200vw;
+  background:
+    linear-gradient(transparent 95%, rgba(255,255,255,.06) 96%),
+    linear-gradient(90deg, transparent 95%, rgba(255,255,255,.06) 96%);
+  background-size:40px 40px;
+  transform:perspective(1200px) rotateX(70deg) translateY(30vh);
+  transform-origin:center;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.6);
+}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: .8rem clamp(1rem,4vw,3rem);
+  background:linear-gradient(to bottom, rgba(7,10,18,.8), transparent);
+  backdrop-filter:saturate(130%) blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex; align-items:center; gap:.6rem; font-weight:800; letter-spacing:.2px}
+.brand span{font-size:1.05rem}
+.nav-toggle{display:none; font-size:1.2rem; background:transparent; border:1px solid var(--border); color:var(--text); padding:.35rem .55rem; border-radius:.5rem}
+.nav ul, .nav #menu{display:flex; gap:1rem; align-items:center; margin:0; padding:0; list-style:none}
+.nav a{opacity:.9}
+.nav a:hover{opacity:1}
+.btn{display:inline-flex; align-items:center; justify-content:center; padding:.8rem 1.1rem; border-radius:.8rem; border:1px solid var(--border); box-shadow:var(--shadow); transition:transform .08s ease, background .2s ease; font-weight:600}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(90deg, var(--accent), var(--accent2)); color:#001; border-color:transparent}
+.btn-ghost{background:transparent}
+.small{padding:.55rem .8rem; font-size:.95rem}
+
+/* ---------- Hero ---------- */
+.hero{display:grid; grid-template-columns:1.2fr 1fr; gap:2rem; align-items:center; max-width:1200px; margin:0 auto}
+.hero h1{font-size:clamp(2rem, 4vw, 3.4rem)}
+.hero .stats{display:flex; gap:1.2rem; margin-top:1rem; padding:0; list-style:none; color:var(--muted)}
+.hero .stats strong{color:var(--text); font-weight:800}
+.hero-visual{position:relative; min-height:360px}
+.orb{position:absolute; inset:auto 0 0 auto; width:220px; height:220px; background:radial-gradient(circle at 30% 30%, #0ff, #00a0b3 60%, transparent 70%); filter:blur(1px); border-radius:50%; box-shadow:0 0 80px #0ff6}
+.card{background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; box-shadow:var(--shadow)}
+.card.holo{position:absolute; right:10%; top:8%; transform:rotate(-3deg); border-image:linear-gradient(45deg, #0ff, #a855f7, #00ffd5) 1; border:1px solid transparent; background:linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(135deg, #0ff, #a855f7, #00ffd5) border-box}
+.card.glass{position:absolute; left:4%; bottom:6%; background:linear-gradient( to bottom right, rgba(255,255,255,.08), rgba(255,255,255,.03)); backdrop-filter: blur(8px)}
+.card h3{margin:0 0 .4rem 0}
+
+/* ---------- Program Cards ---------- */
+.cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; max-width:1200px; margin:0 auto}
+.card.neon{position:relative; overflow:hidden}
+.card.neon::after{
+  content:""; position:absolute; inset: -2px; pointer-events:none;
+  background: conic-gradient(from 180deg at 50% 50%, #0ff, #a855f7, #00ffd5, #0ff);
+  filter:blur(12px); opacity:.25; z-index:-1;
+}
+.card.neon ul{padding-left:1rem; margin:.5rem 0 1rem 0}
+
+/* ---------- Why grid ---------- */
+.why-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; max-width:1100px; margin:0 auto}
+.why-item{background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1.2rem; box-shadow:var(--shadow)}
+
+/* ---------- Reviews Marquee ---------- */
+.marquee{overflow:hidden; mask-image:linear-gradient(to right, transparent, black 10%, black 90%, transparent)}
+.track{display:flex; gap:1.2rem; animation:scroll 22s linear infinite}
+.blip{background:var(--glass); border:1px solid var(--border); border-radius:1rem; padding:.8rem 1rem; white-space:nowrap}
+@keyframes scroll{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+/* ---------- Pricing ---------- */
+.pricing{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; max-width:1100px; margin:0 auto}
+.plan{background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1.2rem; position:relative}
+.plan.popular{outline:2px solid var(--accent); background:
+ linear-gradient(var(--card),var(--card)) padding-box,
+ linear-gradient(90deg, var(--accent), var(--accent2)) border-box; border:1px solid transparent}
+.plan .badge{position:absolute; top:.8rem; right:.8rem; font-size:.75rem; padding:.25rem .5rem; border-radius:.5rem; background:linear-gradient(90deg, var(--accent), var(--accent2)); color:#001; font-weight:800}
+.price{font-size:2.2rem; margin:.4rem 0 1rem 0}
+.price span{font-weight:800}
+.price .unit{font-size:1rem; color:var(--muted)}
+
+/* ---------- Enroll ---------- */
+.enroll{display:flex; justify-content:center}
+.enroll-card{max-width:720px; width:100%; padding:1.4rem; border-radius:1rem; border:1px solid var(--border)}
+.form{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1rem; margin-top:.8rem}
+.form label{display:grid; gap:.4rem; font-size:.95rem}
+input,select,button{font:inherit}
+input,select{padding:.8rem; background:#0a0f1b; color:var(--text); border:1px solid var(--border); border-radius:.6rem}
+.form button{grid-column:1/-1}
+.form-note{margin:.6rem 0 0 0; min-height:1.2rem; color:var(--accent)}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--border); background:rgba(7,10,18,.6); backdrop-filter: blur(8px)}
+.footer-inner{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem clamp(1rem,4vw,3rem)}
+.brand-foot{display:flex; align-items:center; gap:.6rem; color:var(--muted)}
+.footer-inner nav{display:flex; gap:1rem}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0; transform: translateY(12px); transition: .6s ease}
+.reveal.in{opacity:1; transform:none}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width: 760px){
+  .hero{grid-template-columns:1fr}
+  .hero-visual{min-height:280px}
+  .nav-toggle{display:inline-flex}
+  .nav #menu{position:absolute; right:1rem; top:3.2rem; flex-direction:column; align-items:flex-start; background:#0a0f1b; padding:.6rem; border:1px solid var(--border); border-radius:.6rem; display:none}
+  .nav #menu.show{display:flex}
+  .pricing{grid-template-columns:1fr}
+  .form{grid-template-columns:1fr}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  .track{animation:none}
+  .reveal{transition:none}
+}
